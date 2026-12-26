@@ -1,3 +1,5 @@
+import addon from '@/data/addon'
+
 /**
  * Single source of truth for the projects grid.
  *
@@ -12,6 +14,15 @@
 export const PROJECT_CATEGORIES = ['live', 'template', 'archive']
 
 export default [
+  {
+    name: addon.name,
+    category: 'live',
+    link: addon.store,
+    img: 'sofabuds',
+    tags: ['TypeScript', 'WebRTC', 'WXT'],
+    target: 'external',
+    infoKey: 'sofabuds'
+  },
   {
     name: 'Pic Collage Maker',
     category: 'live',
@@ -53,7 +64,7 @@ export default [
     category: 'live',
     link: 'https://github.com/Sashimee/portfolio',
     img: 'baskewitsch.lu',
-    tags: ['Vue.js', 'RGPD', 'laravel'],
+    tags: ['Vue.js', 'Quasar', 'Hono'],
     target: 'external',
     infoKey: 'baskewitsch'
   },

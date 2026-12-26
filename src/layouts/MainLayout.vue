@@ -23,6 +23,8 @@
       @open-legal="legalDialog = true"
     />
 
+    <addon-popup :model-value="addonVisible" @dismiss="closeAddon" @install="installAddon" />
+
     <legal-dialog
       v-model="legalDialog"
       :functional="functionalCookies"
@@ -34,6 +36,7 @@
 </template>
 
 <script>
+import AddonPopup from '@/components/AddonPopup.vue'
 import CookieBanner from '@/components/CookieBanner.vue'
 import LegalDialog from '@/components/LegalDialog.vue'
 import TheFooter from '@/components/TheFooter.vue'
@@ -43,23 +46,44 @@ import {
   clearAnalytics,
   hasTrackingConsent,
   loadAnalytics,
+  trackEvent,
   trackPageview
 } from '@/utils/analytics'
+import { dismissAddon, isAddonDismissed } from '@/utils/preferences'
+
+/** Le temps de lire le titre avant qu'une fenêtre ne s'ouvre à côté. */
+const ADDON_DELAY = 4000
 
 const COOKIE_OPTIONS = { expires: 365, sameSite: 'Strict', path: '/' }
 
 export default {
   name: 'MainLayout',
-  components: { CookieBanner, LegalDialog, TheFooter, TheHeader },
+  components: { AddonPopup, CookieBanner, LegalDialog, TheFooter, TheHeader },
   data() {
     return {
       bannerVisible: false,
+      addonReady: false,
+      addonDismissed: isAddonDismissed(),
       legalDialog: false,
       trackingCookies: false,
       functionalCookies: false
     }
   },
+  computed: {
+    /** Une seule sollicitation à la fois : le consentement passe d'abord. */
+    addonVisible() {
+      return this.addonReady && !this.addonDismissed && !this.bannerVisible && !this.legalDialog
+    }
+  },
   methods: {
+    closeAddon() {
+      this.addonDismissed = true
+      dismissAddon()
+    },
+    installAddon() {
+      trackEvent('addon_install_click')
+      this.closeAddon()
+    },
     setConsent(accepted) {
       this.$q.cookies.set(CONSENT_COOKIE, accepted, COOKIE_OPTIONS)
     },
@@ -102,6 +126,13 @@ export default {
     } else {
       this.bannerVisible = true
     }
+
+    this.addonTimer = setTimeout(() => {
+      this.addonReady = true
+    }, ADDON_DELAY)
+  },
+  beforeUnmount() {
+    clearTimeout(this.addonTimer)
   }
 }
 </script>

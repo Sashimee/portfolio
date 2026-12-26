@@ -108,6 +108,15 @@ html
   --brand: #2f6b33
   --brand-line: rgba(18, 19, 15, 0.38)
 
+  // Les couleurs de Sofabuds, reprises de son logo. Une scène à elles, prune et
+  // ambre, identique dans les deux thèmes : le noir ne les redéfinit pas.
+  --sofa: #ffb020
+  --sofa-ink: #1f1633
+  --sofa-tile: #3a2a5c
+  --sofa-line: rgba(255, 247, 232, 0.22)
+  --sofa-paper: #fff7e8
+  --sofa-paper-2: #d3c8dd
+
   --shadow-sm: 0 1px 2px rgba(18, 19, 15, 0.06)
   --shadow-md: 0 18px 40px -28px rgba(18, 19, 15, 0.45)
   --shadow-lg: 0 40px 90px -50px rgba(18, 19, 15, 0.55)
@@ -464,6 +473,13 @@ img
     color: var(--acc-ink)
     background: var(--acc)
     border-color: transparent
+
+.app-btn--sofa.q-btn
+  color: var(--sofa-ink)
+  background: var(--sofa)
+
+  &:hover
+    transform: translateY(-2px)
 
 .app-btn--quiet.q-btn
   color: var(--ink-2)

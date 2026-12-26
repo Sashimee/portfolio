@@ -14,9 +14,9 @@
         :key="post.slug"
         class="post"
         data-reveal
-        :style="`--d: ${0.2 + index * 0.06}s`"
+        :style="`--d: ${Math.min(index, 3) * 0.06}s`"
       >
-        <router-link class="post__link" :to="post.link">
+        <router-link class="post__link" :to="$lp(post.link)">
           <div class="post__text">
             <p class="post__meta mono">
               <span>{{ post.number }}</span>
@@ -44,9 +44,8 @@
 
 <script>
 import { usePageMeta } from '@/composables/use-page-meta'
+import { usePosts } from '@/composables/use-posts'
 import { useReveal } from '@/composables/use-reveal'
-import { readingTime } from '@/utils/reading-time'
-import registry from '@/data/posts'
 import icons from '@/data/icons'
 
 export default {
@@ -58,36 +57,11 @@ export default {
       path: '/blog'
     })
     useReveal()
+
+    return { posts: usePosts() }
   },
   data() {
     return { icons }
-  },
-  computed: {
-    /**
-     * Le registre, résolu dans la langue courante. `$tm()` et non `$t()` :
-     * `sections` est un message tableau, sur lequel `$t()` rend une chaîne vide.
-     */
-    posts() {
-      return registry.map((post, index) => ({
-        slug: post.slug,
-        cover: post.cover,
-        number: String(index + 1).padStart(2, '0'),
-        date: this.formatDate(post.date),
-        title: this.$t(`${post.key}.title`),
-        excerpt: this.$t(`${post.key}.title2`),
-        link: `/blog/${post.slug}`,
-        minutes: readingTime(this.$tm(`${post.key}.sections`))
-      }))
-    }
-  },
-  methods: {
-    /** Mois et année suffisent : un billet n'est pas une dépêche. */
-    formatDate(value) {
-      return new Date(value).toLocaleDateString(this.$i18n.locale, {
-        year: 'numeric',
-        month: 'long'
-      })
-    }
   }
 }
 </script>
@@ -118,9 +92,39 @@ export default {
   @media (max-width: 820px)
     grid-template-columns: 1fr
 
+// Le dernier article fait la une ; les autres se rangent en lignes compactes,
+// sans quoi dix-huit unes empilées n'en font plus aucune.
+.post:not(:first-of-type)
+  .post__link
+    grid-template-columns: minmax(0, 1fr) minmax(0, 17rem)
+    padding-block: clamp(1.25rem, 2.2vw, 1.9rem)
+
+    @media (max-width: 820px)
+      grid-template-columns: minmax(0, 1fr) minmax(0, 6.5rem)
+      align-items: start
+      gap: 1.1rem
+
+  .post__meta
+    margin-bottom: 0.75rem
+
+  .post__title
+    font-size: var(--step-2)
+
+  .post__excerpt
+    margin-top: 0.6rem
+    max-width: 62ch
+    font-size: var(--step-0)
+
+    @media (max-width: 820px)
+      display: none
+
+  .post__cta
+    display: none
+
 .post__meta
   display: flex
-  gap: 1.25rem
+  flex-wrap: wrap
+  gap: 0.25rem 1.25rem
   margin: 0 0 1.5rem
   color: var(--ink-3)
 
@@ -158,7 +162,7 @@ export default {
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)
 
 .post__media
-  aspect-ratio: 5 / 4
+  aspect-ratio: 8 / 5
   overflow: hidden
   border-radius: var(--radius)
   border: var(--hairline) solid var(--border)
@@ -172,6 +176,12 @@ export default {
     transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1)
 
 .post__link:hover
+  .post__title
+    text-decoration: underline
+    text-decoration-color: var(--acc)
+    text-decoration-thickness: 3px
+    text-underline-offset: 0.14em
+
   .post__media img
     transform: scale(1.03)
 

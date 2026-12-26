@@ -26,6 +26,11 @@ export default {
     featured_eyebrow: "Selected work",
     featured_title: "Projects that are live",
     featured_all: "All projects",
+    lately: "Lately",
+    lately_addon: "New browser extension",
+    lately_article: "Latest article",
+    writing_title: "Latest articles",
+    writing_all: "All articles",
     colophon_eyebrow: "Colophon",
     colophon_title: "This site runs on what it argues for",
     colophon: [
@@ -74,6 +79,7 @@ export default {
     incentive:
       "To be kept updated on the latest articles on my blog, please enter your email:",
     reading_time: "{minutes} min read",
+    next: "Read next",
     zoom: "Enlarge the image"
   },
   projects: {
@@ -90,6 +96,8 @@ export default {
       archive: "Archive"
     },
     texts: {
+      sofabuds:
+        "A browser extension for watching together from different homes: play, pause, seek and speed stay in step for up to six people, each on their own streaming account. Webcams and microphones travel directly between browsers over WebRTC, with chat, reactions, a phone as camera and a few small games. TypeScript and Preact on Manifest V3, built with WXT. Free, with no account, no tracking and no ads.",
       picCollage:
         "A photo collage maker and editor that runs entirely in the browser: no account, no backend, nothing uploaded. React 19, TypeScript and Konva, installable as a PWA on iPhone and Android and usable offline. Photos are decoded, edited and exported on the device \u2014 the bytes live in IndexedDB and never travel. Preset grids from one to sixteen photos plus draw-your-own layouts, text, stickers, shapes, a filter stack, on-device retouching that downloads no model at all, and export to PNG, JPG, SVG, PDF or a ZIP of every page. Six languages, light and dark, and a first load of 221 kilobytes gzipped \u2014 the PDF writer is four hundred more, fetched only by the people who ask for a PDF. Static files on GitHub Pages, deployed by a push.",
       royaumeFoot:
@@ -99,7 +107,7 @@ export default {
       schoulbus:
         "Personalises the official Beckerich school bus plan for each child: the useful stop — one served in the right direction towards their school — the walking time and the day's departures. React 19, TypeScript and Vite as an offline-first PWA, with a containerised Hono + PostgreSQL API on a self-hosted VPS. Five languages, printable sheet, calendar export. No family data ever leaves the device: sharing travels in the URL fragment, and the address search runs entirely offline.",
       baskewitsch:
-        "Personal Portfolio Project. Made with Quasar.dev - Google Analytics - Laravel Backend - reCaptcha v3 - axios. Deployed in different virtual machines in my vmware node.",
+        "The site you are reading. Quasar 2 and Vue 3, built as static pages in three languages and served by NGINX, with a small Hono service that relays the contact form. Analytics only load if you accept them.",
       dawa:
         "Massive Thanks to Laurent Bourgeois, Aurélien Pal and Ilyes Satouri for this awesome collaboration. This is the project that validated our Full Stack Developer skills with Numericall.",
       abg:
@@ -139,6 +147,16 @@ export default {
     sent: "Message sent",
     not_sent: "The message could not be sent, please try again later"
   },
+  addon: {
+    kicker: "New browser extension",
+    title: "Sofabuds: watch together, even apart",
+    body: "Up to six people watch the same video in step, each on their own streaming account. You see each other’s webcams, chat and send reactions beside the film. It is free, with no account to create, no tracking and no ads.",
+    short: "Watch the same video in step with up to five friends, webcams and chat included. Free, with no account to create.",
+    install: "Add to Chrome",
+    story: "How it was built",
+    note: "For Chrome and other Chromium browsers, on a computer.",
+    dismiss: "Close and don’t show again"
+  },
   consent: {
     title: "Cookies & analytics",
     body:
@@ -162,6 +180,189 @@ export default {
     cta_eyebrow: "Next step",
     cta: "Let's build something lighter",
     top: "Back to top"
+  },
+  blogPost18: {
+    title: "855,000 files in /tmp",
+    title2: "Ten agent sessions on one machine, and the day none of them could write",
+    sections: [
+      {
+        title: "No space left, really?",
+        paragraphs: [
+          "On 16 December all my Claude Code sessions stopped at the same time. There can be ten of them on the same machine, each on a different project, with its own agents. Every one of them got the same answer to the simplest command: <em>ENOSPC</em>, no space left on device.",
+          "The folder at fault was <em>/tmp</em>, the one for temporary files. On my machine it lives in memory, 16 GB of it. Gigabytes were not what was missing. A file system also keeps a register, with one line per file, and that register has a fixed size: a little over a million lines here. It was full.",
+          "The terminal itself needs to write a small temporary file to run a command. So for about a quarter of an hour, the tool that would have done the repair was broken as well, everywhere."
+        ],
+        img: ""
+      },
+      {
+        title: "One cache per folder",
+        paragraphs: [
+          "The register held 855,000 files of the same kind. Node, which runs nearly everything I build, can keep the compiled version of scripts on disk to start faster. It’s useful, and it’s filed by the path of the original files.",
+          "My agents, though, each work in their own copy of the project, a new folder per task, so as not to tread on each other. A new path means a new cache. The same code was compiled and stored dozens of times, under addresses that would never be used again.",
+          "No agent had done anything abnormal. Taken one at a time, they were writing a few thousand small files into a folder meant for exactly that."
+        ],
+        img: "inodes"
+      },
+      {
+        title: "The day’s bill",
+        paragraphs: [
+          "The machine’s load climbed to 20 that day, for 12 processors. On another of my projects, a series of tasks launched in parallel saw a single change through to the end. The other 28 were open and had to be picked up in the next series.",
+          "The most expensive part was the doubt. When a test fails because the disk is full, it fails like any other test. A conscientious agent then looks for the defect in the code, and sometimes it finds one."
+        ],
+        img: ""
+      },
+      {
+        title: "Move it, then watch it",
+        paragraphs: [
+          "The fix is one environment variable: Node’s cache moved to the real disk. It is as bulky as ever there, 484,196 files and 6.4 GB as I write, but it’s in nobody’s way.",
+          "A small script also comes round every ten minutes. It deletes files in that cache older than two days and cleans up <em>/tmp</em> if the register goes above 70%. Its log is empty: it has never had to step in. Today the register is 2% full. So I can’t claim that this safeguard works on the day it’s needed, only that the cause is gone."
+        ],
+        img: ""
+      },
+      {
+        title: "House rules",
+        paragraphs: [
+          "The rest is a text, in the instructions each session reads before working. Load stays at or below the number of processors. A fifth of the memory stays free. No disk above 80%, register included. Beyond that, start nothing new, clean up what you created, and tell someone. Never kill another session’s program.",
+          "One session acts as caretaker. While I was having this article prepared, it wrote to this one, asking it to book a turn before opening a browser or running a full build.",
+          "One sentence matters most to me: a full disk, a killed program or a sudden slowdown is treated as a shortage of resources first, and you look at the machine before you look at the code."
+        ],
+        img: ""
+      },
+      {
+        title: "What I had failed to count",
+        paragraphs: [
+          "I was watching memory and gigabytes, because those are the numbers that get displayed. The number of files wasn’t on any of my screens. There is a command for it, <em>df -i</em>, and I had never typed it on this machine until I needed it.",
+          "I don’t know which counter I’m overlooking now."
+        ],
+        img: ""
+      }
+    ]
+  },
+  blogPost17: {
+    title: "The flaky test was right",
+    title2: "One failure on a build server, twenty-seven lines to reproduce it, six to fix it",
+    sections: [
+      {
+        title: "Expected more than 202, received 3.7954",
+        paragraphs: [
+          "On the morning of 17 December, a Sofabuds release is waiting for its last tests. One of them opens a room, moves the film to 200 seconds, presses play, then brings in a second person and checks that they land in the right place. It fails: the position should have been above 202, and it is 3.7954.",
+          "That test passed the day before. It passes on my machine too. Everyone knows what usually comes next: run it again, it’s green, publish, and the word “flaky” does duty as an explanation.",
+          "My rule is to open a ticket the first time a test does this. This one is stamped 05:29 UTC."
+        ],
+        img: ""
+      },
+      {
+        title: "What the room heard",
+        paragraphs: [
+          "A few days earlier, the tests had started recording every message exchanged with the server. That log is what kept us from arguing in the dark.",
+          "At 05:17:20.294 the host receives its welcome message: film paused, position zero. At 20.418 it announces that it is playing, at position zero. In between, the test did ask for position 200, and no message mentions it. The two players therefore agreed perfectly with each other, around the fourth second of the film. The command had vanished before reaching the network."
+        ],
+        img: ""
+      },
+      {
+        title: "A quarter of a second with no memory",
+        paragraphs: [
+          "The sync engine looks at the player every 250 milliseconds. When the position has changed since the last look and it didn’t ask for the change, it infers that someone moved the film, and waits for the event that confirms it.",
+          "That requires a last look. The first one only took place a quarter of a second after entering the room. The test’s jump landed just before it: on its first look the engine found a film at 200 seconds in a room at zero, had nothing to compare it with, and concluded the player had drifted. It took the film back to the start.",
+          "Then the event for the jump arrived. The player was at zero again, so the engine took it for the echo of its own correction. As far as the program was concerned, nothing had happened.",
+          "Someone quick enough would have lived through the same thing: open a room, jump straight to the right spot, and watch the film go back to the beginning. An error log would have shown nothing."
+        ],
+        img: "premier-regard"
+      },
+      {
+        title: "Six lines",
+        paragraphs: [
+          "The engine now notes the state of the player on the way in, and no longer waits for the first tick. Five lines in the engine, one in the client that calls it. The rest of the change, twenty-seven lines, is two tests that fail without it.",
+          "Those don’t depend on luck. Time is simulated in them, and the jump is placed exactly on the first look, with its event just after."
+        ],
+        img: ""
+      },
+      {
+        title: "Twelve attempts that showed nothing",
+        paragraphs: [
+          "Before fixing it, we had to try to reproduce it. The original test was run twelve more times on the old code while a tool saturated six processor cores. Twelve passes.",
+          "Had the method been “run it again until we’re sure”, we would have been sure, and wrong. The window was too narrow to fall into by persistence. Reading the timestamps found it, and the proof came from the test with simulated time.",
+          "The fix was opened at 19:02 and merged at 19:14. It is in version 0.2.2."
+        ],
+        img: ""
+      },
+      {
+        title: "And the others",
+        paragraphs: [
+          "It would be convenient to conclude that flaky tests are always right. Since late November, eighteen tickets in this project have had the word <em>flaky</em> in their title. In most of them the test really was wrong: it checked the screen before the screen had finished updating. You replace the fixed wait with a wait for the right condition, and it’s settled.",
+          "Seventeen are closed. The eighteenth dates from the same 17 December: the host’s request to play is undone, and both films stay paused for ten seconds. Fifteen runs on my machine, fifteen passes. It looks a lot like the one I have just described, and I don’t yet know whether it is the same kind of defect or a badly written test. It is still open."
+        ],
+        img: ""
+      }
+    ]
+  },
+  blogPost16: {
+    title: "Nobody paused your film",
+    title2: "What Sofabuds learned when it stopped correcting playback on people’s behalf",
+    sections: [
+      {
+        title: "It stutters when it is syncing",
+        paragraphs: [
+          "On 29 November I tried version 0.1.1 of my extension for real with a second person, each of us at home, each on our own subscription. It was still called MovieShare; it became Sofabuds on 10 December. The idea fits in a sentence: up to six people watch the same video at the same moment, with webcams and chat beside the film.",
+          "The film stuttered. It didn’t do it all the time, and that was the clue. The ticket kept what I said that evening: <em>“it stutters when it is syncing”</em>. The extension was spoiling the film at the exact moment it was doing its job.",
+          "Two earlier fixes had already gone in without curing it. The ticket was opened at 17:02 UTC."
+        ],
+        img: ""
+      },
+      {
+        title: "Twelve hundredths of a second",
+        paragraphs: [
+          "Two video players never run at exactly the same speed. One gets slightly ahead, the other buffers for a second too long. My engine compared positions and, from 0.12 seconds of difference, sped the player up or slowed it down a little, by up to 10%. On paper this is the gentle correction, the one nobody notices.",
+          "In practice a speed change can be heard and seen: the sound is resampled, frames drop, and some players refill their buffer. With a threshold that low, it happened several times a minute.",
+          "There was worse. When one participant buffered for more than a second, the browser of whoever had opened the room paused everybody without being asked, then resumed. Five people waited for the sixth one’s connection, and nobody had touched anything."
+        ],
+        img: ""
+      },
+      {
+        title: "The rule",
+        paragraphs: [
+          "My reply in the ticket is short on diplomacy: <em>“the sync logic is simply not good ! it should not pause or anything if it's not the person itself who pushes the pause button !”</em> It became the specification.",
+          "A video pauses only when a participant presses pause. If someone falls behind, only their player is touched. A few hundred milliseconds between two living rooms is accepted, because nobody perceives it, while everybody perceives the correction.",
+          "Claude Code listed every path in the code that could act on a player without a human gesture. The collective wait was removed. So was the five-second limit after which an unanswered action was forgotten: it undid the pause or play you had just asked for. Speed adjustment is switched off. What remains is a single jump once the gap reaches a second, and a finer adjustment in the three seconds after an action, when the picture is moving anyway."
+        ],
+        img: ""
+      },
+      {
+        title: "Ten minutes, three players, no film",
+        paragraphs: [
+          "You don’t tune this sort of thing by watching films. A simulation runs three clients over a network that adds 20 to 250 milliseconds, gives one of them a clock that gains three milliseconds per second, and counts the interventions over ten minutes.",
+          "Before, the player with the fast clock went through 36 to 40 speed changes. After, none, and one jump. In the variant where one participant buffers for 2.5 seconds every 20 seconds, she is caught up thirty times, once per stall, and the other two feel nothing. Those numbers are now tests: a future version that starts playing with the speed again won’t pass.",
+          "The fix was merged at 18:30, an hour and a half after the ticket was opened."
+        ],
+        img: "corrections"
+      },
+      {
+        title: "When the player won’t obey",
+        paragraphs: [
+          "Correcting less leaves another problem untouched. A site can swap its player halfway through, refuse to play, or ignore a jump. One person is watching, the other has a frozen picture, and the extension believes all is well.",
+          "Since 11 December each browser watches its own player and climbs a ladder when it isn’t following the room: repeat the command, move to the right position, look for the video in the page again, ask for the state of the room afresh. If none of that worked, it stops and says so, with a button to try again by hand. Anything the person does resets the ladder, and the watchdog keeps quiet during real buffering.",
+          "I insisted on that last rung. A program that retries in silence ends up looking like the one I had just taken apart."
+        ],
+        img: ""
+      },
+      {
+        title: "Who sees what",
+        paragraphs: [
+          "Webcams and microphones go directly from one browser to another. To find each other, two browsers must first ask a server what address they are seen under, and every example on the web points to Google’s or Cloudflare’s. Each participant would have told them their address and the time of the screening. I put my own server online, and that question is the only one it can answer.",
+          "It doesn’t relay video, and that has a price. When two networks refuse a direct connection, about one pair in ten by the rule of thumb I use, those two people can’t see each other. Shared playback and chat carry on.",
+          "Background blur is computed on the machine. There is no account, no tracking and no advertising."
+        ],
+        img: ""
+      },
+      {
+        title: "Online, gaps included",
+        paragraphs: [
+          "Sofabuds is on the Chrome Web Store, free, for Chrome and other Chromium browsers on a computer. Between the first commit on 21 November and today there have been 521 commits and 555 pull requests; I decided, tested and complained, and the agents wrote most of the code.",
+          "I haven’t gone through every video service with real accounts, and the store listing says so. A site changes its player whenever it likes. If yours misbehaves, <a href='https://github.com/sashimee-dev/sofabuds-feedback' target='_blank' rel='noopener'>the feedback repository</a> is public, and the ticket that changed everything was one sentence long."
+        ],
+        img: "sofabuds"
+      }
+    ]
   },
   blogPost15: {
     title: "“DO NOT SHIP”, and what I did about it",

@@ -94,12 +94,27 @@ describe('page content', () => {
     expect(wrapper.text()).toContain('min read')
   })
 
+  it('links the blog list to articles in the current language', async () => {
+    await setLocale('fr')
+    try {
+      const wrapper = await mountAt('/fr/blog')
+      const links = wrapper.findAll('.post__link').map(link => link.attributes('href'))
+      expect(links).toEqual(posts.map(post => `/fr/blog/${post.slug}`))
+    } finally {
+      await setLocale('en')
+    }
+  })
+
+  it('ends the oldest article without a next one', async () => {
+    const wrapper = await mountAt(`/blog/${posts.at(-1).slug}`)
+    expect(wrapper.find('.article__next').exists()).toBe(false)
+  })
 
   // The two articles share one component: it must read the slug, not a constant.
   it('renders the other article from the same component', async () => {
     const wrapper = await mountAt('/blog/schoulbus-claude-code')
-    expect(wrapper.text()).toContain('Nineteen days for a school bus')
-    expect(wrapper.text()).not.toContain('The future of Fintech')
+    expect(wrapper.find('h1').text()).toBe('Nineteen days for a school bus')
+    expect(wrapper.find('.article__next a').attributes('href')).toBe('/en/blog/green-coding-fintech')
   })
 
   // `beforeEnter` does not replay on a param-only change, so the article page
@@ -137,7 +152,7 @@ describe('projects page', () => {
     const wrapper = await mountAt('/projects')
     const page = wrapper.findComponent(ProjectsPage)
 
-    expect(page.vm.projectsList).toHaveLength(14)
+    expect(page.vm.projectsList).toHaveLength(15)
     expect(page.vm.categories.map(c => c.value)).toEqual(['all', 'live', 'template', 'archive'])
 
     await page.setData({ categorySelect: 'archive' })
