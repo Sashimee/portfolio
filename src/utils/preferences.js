@@ -2,6 +2,7 @@ import { LocalStorage } from 'quasar'
 
 export const DARK_KEY = 'pref_dark'
 export const LOCALE_KEY = 'pref_locale'
+export const ADDON_KEY = 'pref_addon_dismissed'
 
 export const AVAILABLE_LOCALES = ['en', 'fr', 'de']
 export const DEFAULT_LOCALE = 'en'
@@ -37,4 +38,12 @@ export function getStoredDark() {
 
 export function setStoredDark(value) {
   LocalStorage.set(DARK_KEY, value)
+}
+
+export function isAddonDismissed() {
+  return LocalStorage.getItem(ADDON_KEY) === true
+}
+
+export function dismissAddon() {
+  LocalStorage.set(ADDON_KEY, true)
 }

@@ -8,12 +8,28 @@
       <div class="container hero__inner">
         <p class="eyebrow hero__eyebrow">{{ $t('home.eyebrow') }}</p>
 
-        <h1 class="display hero__title">
-          <span class="reveal-line"><span>{{ $t('home.hi') }}</span></span>
-          <span class="reveal-line hero__designation" style="--d: 0.12s">
-            <span>{{ $t('home.designation') }}</span>
-          </span>
-        </h1>
+        <div class="hero__top">
+          <h1 class="display hero__title">
+            <span class="reveal-line"><span>{{ $t('home.hi') }}</span></span>
+            <span class="reveal-line hero__designation" style="--d: 0.12s">
+              <span>{{ $t('home.designation') }}</span>
+            </span>
+          </h1>
+
+          <aside class="lately card" data-reveal style="--d: 0.3s" :aria-label="$t('home.lately')">
+            <p class="lately__label mono">{{ $t('home.lately') }}</p>
+            <a class="lately__item" :href="addon.store" target="_blank" rel="noopener">
+              <span class="lately__kind">{{ $t('home.lately_addon') }}</span>
+              <strong>{{ addon.name }}</strong>
+              <q-icon :name="icons.northEast" size="16px" />
+            </a>
+            <router-link class="lately__item" :to="$lp(latest[0].link)">
+              <span class="lately__kind">{{ $t('home.lately_article') }}</span>
+              <strong>{{ latest[0].title }}</strong>
+              <q-icon :name="icons.arrowForward" size="16px" />
+            </router-link>
+          </aside>
+        </div>
 
         <div class="hero__foot">
           <div class="hero__pitch" data-reveal style="--d: 0.35s">
@@ -46,6 +62,32 @@
       </div>
     </section>
 
+    <section class="addon-band">
+      <div class="container addon-band__grid">
+        <div data-reveal>
+          <p class="addon-band__kicker mono">{{ $t('addon.kicker') }}</p>
+          <h2 class="title-xl addon-band__title">{{ $t('addon.title') }}</h2>
+          <p class="addon-band__body">{{ $t('addon.body') }}</p>
+          <div class="addon-band__actions">
+            <q-btn
+              class="app-btn app-btn--sofa"
+              no-caps
+              unelevated
+              :href="addon.store"
+              target="_blank"
+              rel="noopener"
+              :icon-right="icons.northEast"
+              :label="$t('addon.install')"
+              @click="trackInstall"
+            />
+            <router-link class="addon-band__more" :to="$lp(`/blog/${addon.article}`)">{{ $t('addon.story') }}</router-link>
+          </div>
+          <p class="addon-band__note">{{ $t('addon.note') }}</p>
+        </div>
+        <sync-tiles data-reveal style="--d: 0.12s" />
+      </div>
+    </section>
+
     <section class="section container">
       <header class="section-head">
         <div>
@@ -74,9 +116,47 @@
       </div>
     </section>
 
+    <section class="section--tight container">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow">{{ $t('blog.eyebrow') }}</p>
+          <h2 class="title-lg">{{ $t('home.writing_title') }}</h2>
+        </div>
+        <q-btn
+          class="app-btn app-btn--ghost"
+          no-caps
+          unelevated
+          :to="$lp('/blog')"
+          :icon-right="icons.arrowForward"
+          :label="$t('home.writing_all')"
+        />
+      </header>
+
+      <div class="grid grid--cards">
+        <article
+          v-for="(post, position) in latest"
+          :key="post.slug"
+          class="note"
+          data-reveal
+          :style="`--d: ${position * 0.1}s`"
+        >
+          <div class="note__media">
+            <img :src="post.cover" alt="" loading="lazy" decoding="async" />
+          </div>
+          <p class="note__meta mono">
+            <span>{{ post.date }}</span>
+            <span>{{ $t('blog.reading_time', { minutes: post.minutes }) }}</span>
+          </p>
+          <h3 class="note__title">
+            <router-link class="stretched-link" :to="$lp(post.link)">{{ post.title }}</router-link>
+          </h3>
+        </article>
+      </div>
+    </section>
+
     <!-- Colophon : ce que le site fait lui-même de ce qu'il défend. Les trois
          points sont vérifiables dans le dépôt, pas des promesses. -->
-    <section class="section container colophon">
+    <section class="section--tight container colophon">
       <header class="section-head">
         <div>
           <p class="eyebrow">{{ $t('home.colophon_eyebrow') }}</p>
@@ -103,15 +183,19 @@
 
 <script>
 import ProjectCard from '@/components/ProjectCard.vue'
+import SyncTiles from '@/components/SyncTiles.vue'
 import { usePageMeta } from '@/composables/use-page-meta'
+import { usePosts } from '@/composables/use-posts'
 import { useReveal } from '@/composables/use-reveal'
+import { trackEvent } from '@/utils/analytics'
+import addon from '@/data/addon'
 import projectsData from '@/data/projects'
 import stack from '@/data/stack'
 import icons from '@/data/icons'
 
 export default {
   name: 'PageIndex',
-  components: { ProjectCard },
+  components: { ProjectCard, SyncTiles },
   setup() {
     usePageMeta({
       titleKey: 'seo.home.title',
@@ -119,11 +203,16 @@ export default {
       path: '/'
     })
     useReveal()
+
+    return { posts: usePosts() }
   },
   data() {
-    return { icons, stack }
+    return { addon, icons, stack }
   },
   computed: {
+    latest() {
+      return this.posts.slice(0, 3)
+    },
     /** Les trois sites en ligne : la vitrine la plus parlante en un écran. */
     featured() {
       return projectsData
@@ -139,6 +228,11 @@ export default {
     colophon() {
       const items = this.$tm('home.colophon')
       return Array.isArray(items) ? items : []
+    }
+  },
+  methods: {
+    trackInstall() {
+      trackEvent('addon_install_click')
     }
   }
 }
@@ -161,6 +255,159 @@ export default {
 
 .hero__eyebrow
   margin-bottom: clamp(1.5rem, 4vw, 2.5rem)
+
+.hero__top
+  display: grid
+  grid-template-columns: minmax(0, 1fr) minmax(0, 21rem)
+  align-items: end
+  gap: clamp(2rem, 5vw, 4rem)
+
+  @media (max-width: 1100px)
+    grid-template-columns: minmax(0, 1fr)
+
+.lately
+  padding: 1.1rem 1.25rem 0.35rem
+  box-shadow: var(--shadow-md)
+
+  @media (max-width: 1100px)
+    max-width: 34rem
+
+.lately__label
+  display: flex
+  align-items: center
+  gap: 0.6rem
+  margin: 0 0 0.6rem
+  color: var(--ink-2)
+
+  &::before
+    content: ''
+    width: 0.6rem
+    height: 0.6rem
+    border-radius: 50%
+    background: var(--acc)
+    border: var(--hairline) solid var(--border-strong)
+
+.lately__item
+  display: grid
+  grid-template-columns: minmax(0, 1fr) auto
+  align-items: center
+  gap: 0.15rem 1rem
+  padding-block: 0.8rem
+  border-top: var(--hairline) solid var(--border)
+  color: var(--ink)
+  text-decoration: none
+
+  strong
+    font-family: var(--font-display)
+    font-weight: 600
+    line-height: 1.25
+    letter-spacing: -0.015em
+
+  .q-icon
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1)
+
+  &:hover strong
+    text-decoration: underline
+    text-decoration-color: var(--acc)
+    text-decoration-thickness: 3px
+    text-underline-offset: 0.2em
+
+  &:hover .q-icon
+    transform: translateX(3px)
+
+.lately__kind
+  grid-column: 1 / -1
+  font-size: var(--step--1)
+  color: var(--ink-3)
+
+.addon-band
+  color: var(--sofa-paper)
+  background: var(--sofa-ink)
+
+  *:focus-visible
+    outline-color: var(--sofa)
+
+.addon-band__grid
+  display: grid
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr)
+  align-items: center
+  gap: clamp(2rem, 6vw, 6rem)
+  padding-block: clamp(3rem, 6vw, 5.5rem)
+
+  @media (max-width: 900px)
+    grid-template-columns: minmax(0, 1fr)
+
+.addon-band__kicker
+  margin: 0 0 1rem
+  color: var(--sofa)
+
+.addon-band__title
+  color: var(--sofa-paper)
+
+.addon-band__body
+  max-width: 48ch
+  margin: 1.5rem 0 0
+  font-size: var(--step-1)
+  line-height: 1.5
+  color: var(--sofa-paper-2)
+
+.addon-band__actions
+  display: flex
+  flex-wrap: wrap
+  align-items: center
+  gap: 0.75rem 1.5rem
+  margin-top: 2rem
+
+.addon-band__more
+  padding-block: 0.6rem
+  color: var(--sofa-paper)
+  text-decoration-color: var(--sofa)
+
+.addon-band__note
+  margin: 1rem 0 0
+  font-size: var(--step--1)
+  color: var(--sofa-paper-2)
+
+.note
+  position: relative
+
+.note__media
+  aspect-ratio: 8 / 5
+  overflow: hidden
+  border: var(--hairline) solid var(--border)
+  border-radius: var(--radius)
+  background: var(--surface-2)
+
+  img
+    display: block
+    width: 100%
+    height: 100%
+    object-fit: cover
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1)
+
+.note:hover .note__media img
+  transform: scale(1.03)
+
+.note__meta
+  display: flex
+  flex-wrap: wrap
+  gap: 0.25rem 1.25rem
+  margin: 1rem 0 0.6rem
+  color: var(--ink-3)
+
+.note__title
+  margin: 0
+  font-size: var(--step-2)
+  line-height: 1.12
+
+  a
+    text-decoration: none
+
+.note:hover .note__title a
+  text-decoration: underline
+  text-decoration-color: var(--acc)
+  text-decoration-thickness: 3px
+  text-underline-offset: 0.14em
 
 // Deux lignes de titre : le nom en pleine force, la désignation en retrait,
 // contenue à 18ch pour qu'elle casse toujours au même endroit.

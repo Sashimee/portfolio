@@ -22,6 +22,27 @@
 /** Du plus récent au plus ancien : `Blog.vue` numérote dans cet ordre. */
 export default [
   {
+    slug: 'nobody-paused-your-film',
+    key: 'blogPost16',
+    date: '2026-12-26',
+    cover: '/screenshots/nobody-paused.webp',
+    illustrations: 'article_sixteen'
+  },
+  {
+    slug: 'the-flaky-test-was-right',
+    key: 'blogPost17',
+    date: '2026-12-26',
+    cover: '/screenshots/flaky-was-right.webp',
+    illustrations: 'article_seventeen'
+  },
+  {
+    slug: '855-000-files-in-tmp',
+    key: 'blogPost18',
+    date: '2026-12-26',
+    cover: '/screenshots/tmp-inodes.webp',
+    illustrations: 'article_eighteen'
+  },
+  {
     slug: 'do-not-ship',
     key: 'blogPost15',
     date: '2026-11-08',

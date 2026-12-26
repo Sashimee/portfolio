@@ -92,7 +92,7 @@ export default {
 .site-footer
   position: relative
   overflow: hidden
-  margin-top: clamp(4rem, 10vw, 9rem)
+  margin-top: clamp(2rem, 5vw, 4.5rem)
   border-top: var(--hairline) solid var(--border-strong)
   background: var(--bg-tint)
   color: var(--ink-2)

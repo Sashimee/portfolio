@@ -26,6 +26,11 @@ export default {
     featured_eyebrow: "Sélection",
     featured_title: "Des projets en ligne",
     featured_all: "Tous les projets",
+    lately: "Dernièrement",
+    lately_addon: "Nouvelle extension de navigateur",
+    lately_article: "Dernier article",
+    writing_title: "Derniers articles",
+    writing_all: "Tous les articles",
     colophon_eyebrow: "Colophon",
     colophon_title: "Ce site applique ce qu'il défend",
     colophon: [
@@ -75,6 +80,7 @@ export default {
     incentive:
       "Afin d'être tenu au courant de l'actualité de mon blog, veuillez entrer votre adresse email :",
     reading_time: "{minutes} min de lecture",
+    next: "À lire ensuite",
     zoom: "Agrandir l'image"
   },
   projects: {
@@ -91,6 +97,8 @@ export default {
       archive: "Archive"
     },
     texts: {
+      sofabuds:
+        "Une extension de navigateur pour regarder ensemble depuis des foyers différents : lecture, pause, déplacement et vitesse restent accordés jusqu’à six personnes, chacune avec son propre abonnement. Webcams et micros passent directement d’un navigateur à l’autre en WebRTC, avec une discussion, des réactions, le téléphone comme caméra et quelques petits jeux. TypeScript et Preact sur Manifest V3, construite avec WXT. Gratuite, sans compte, sans pistage et sans publicité.",
       picCollage:
         "Un fabricant de collages photo, qui tourne entièrement dans le navigateur\u202f: aucun compte, aucun serveur, rien qui remonte. React 19, TypeScript et Konva, installable en PWA sur iPhone et Android, utilisable hors ligne. Les photos sont décodées, retouchées et exportées sur l\u2019appareil — les octets vivent dans IndexedDB et ne voyagent jamais. Des grilles prêtes à l\u2019emploi, d\u2019une à seize photos, plus des mises en page qu\u2019on dessine soi-même, du texte, des autocollants, des formes, une pile de filtres, une retouche embarquée qui ne télécharge aucun modèle, et un export en PNG, JPG, SVG, PDF ou en archive de toutes les pages. Six langues, thème clair et sombre, et un premier chargement de 221 kilo-octets compressés — l\u2019écrivain de PDF en pèse quatre cents de plus, demandés seulement par qui réclame un PDF. Des fichiers statiques sur GitHub Pages, déployés par une poussée.",
       royaumeFoot:
@@ -100,7 +108,7 @@ export default {
       schoulbus:
         "Personnalise le plan officiel du bus scolaire de Beckerich pour chaque enfant : l'arrêt utile — desservi dans la bonne direction vers son école — le temps de marche et les départs du jour. React 19, TypeScript et Vite en PWA hors-ligne, avec une API Hono + PostgreSQL conteneurisée sur VPS. Cinq langues, fiche imprimable, export vers l'agenda. Aucune donnée de famille ne quitte l'appareil : le partage voyage dans le fragment de l'URL, et la recherche d'adresse est entièrement locale.",
       baskewitsch:
-        "Projet de portfolio. Réalisé avec Quasar.dev - Google Analytics - Laravel Backend - reCaptcha v3 - axios. Déployé dans différentes machines virtuelles sur mon propre server vmware.",
+        "Le site que vous lisez. Quasar 2 et Vue 3, construit en pages statiques dans trois langues et servi par NGINX, avec un petit service Hono qui relaie le formulaire de contact. La mesure d’audience ne se charge que si vous l’acceptez.",
       dawa:
         "Merci à Laurent Bourgeois, Aurélien Pal et Ilyes Satouri pour cette superbe collaboration. C'est le projet qui a validé nos compétences de développeur Full Stack avec Numericall.",
       abg:
@@ -141,6 +149,16 @@ export default {
     sent: "Message envoyé",
     not_sent: "Le message n'a pas pu être envoyé, veuillez réessayer plus tard"
   },
+  addon: {
+    kicker: "Nouvelle extension de navigateur",
+    title: "Sofabuds : regarder ensemble, même à distance",
+    body: "Jusqu’à six personnes regardent la même vidéo au même moment, chacune avec son propre abonnement. On se voit à la webcam, on discute et on réagit à côté du film. C’est gratuit, sans compte à créer, sans pistage et sans publicité.",
+    short: "Regardez la même vidéo au même moment avec cinq amis au plus, webcams et discussion comprises. Gratuit, sans compte à créer.",
+    install: "Ajouter à Chrome",
+    story: "Comment elle a été construite",
+    note: "Pour Chrome et les autres navigateurs Chromium, sur ordinateur.",
+    dismiss: "Fermer et ne plus afficher"
+  },
   consent: {
     title: "Cookies & mesure d'audience",
     body:
@@ -165,6 +183,189 @@ export default {
     cta_eyebrow: "La suite",
     cta: "Construisons quelque chose de plus léger",
     top: "Haut de page"
+  },
+  blogPost18: {
+    title: "855 000 fichiers dans /tmp",
+    title2: "Dix sessions d’agents sur une seule machine, et le jour où plus aucune n’a pu écrire",
+    sections: [
+      {
+        title: "Plus de place, vraiment ?",
+        paragraphs: [
+          "Le 16 décembre, toutes mes sessions Claude Code se sont arrêtées en même temps. Il peut y en avoir dix sur la même machine, chacune sur un projet différent, avec ses propres agents. Toutes recevaient la même réponse à la moindre commande : <em>ENOSPC</em>, plus de place sur le disque.",
+          "Le dossier fautif était <em>/tmp</em>, celui des fichiers temporaires. Chez moi il vit en mémoire vive, 16 Go. Ce n’étaient pas les gigaoctets qui manquaient. Un système de fichiers tient aussi un registre, avec une ligne par fichier, et ce registre a une taille fixe : un peu plus d’un million de lignes ici. Il était plein.",
+          "Le terminal lui-même a besoin d’écrire un petit fichier temporaire pour lancer une commande. Pendant un quart d’heure environ, l’outil qui aurait servi à réparer était donc en panne lui aussi, partout."
+        ],
+        img: ""
+      },
+      {
+        title: "Un cache par dossier",
+        paragraphs: [
+          "Le registre contenait 855 000 fichiers du même genre. Node, qui exécute à peu près tout ce que je construis, sait garder sur disque la version compilée des scripts pour démarrer plus vite. C’est utile, et c’est rangé selon le chemin des fichiers d’origine.",
+          "Or mes agents travaillent chacun dans leur copie du projet, un dossier neuf par tâche, pour ne pas se marcher dessus. Un chemin neuf, donc un cache neuf. Le même code était compilé et rangé des dizaines de fois, sous des adresses qui ne resserviraient jamais.",
+          "Aucun agent n’avait fait quoi que ce soit d’anormal. Pris un par un, ils écrivaient quelques milliers de petits fichiers dans un dossier prévu pour ça."
+        ],
+        img: "inodes"
+      },
+      {
+        title: "La facture du jour",
+        paragraphs: [
+          "La charge de la machine est montée à 20 ce jour-là, pour 12 processeurs. Sur un autre de mes projets, une série de tâches lancées en parallèle n’a vu aboutir qu’une seule modification. Les 28 autres étaient ouvertes et ont dû être reprises dans la série suivante.",
+          "Le plus coûteux a été le doute. Quand un test échoue parce que le disque est plein, il échoue comme n’importe quel test. Un agent consciencieux cherche alors le défaut dans le code, et il lui arrive d’en trouver un."
+        ],
+        img: ""
+      },
+      {
+        title: "Déplacer, puis surveiller",
+        paragraphs: [
+          "La correction tient en une variable d’environnement : le cache de Node est parti sur le vrai disque. Il y est toujours aussi gros, 484 196 fichiers et 6,4 Go au moment où j’écris, mais il n’y gêne personne.",
+          "Un petit script passe aussi toutes les dix minutes. Il efface les fichiers de ce cache qui ont plus de deux jours et fait le ménage dans <em>/tmp</em> si le registre dépasse 70 %. Son journal est vide : il n’a encore jamais eu à intervenir. Aujourd’hui le registre est rempli à 2 %. Je ne peux donc pas affirmer que ce garde-fou fonctionne le jour où il faut, seulement que la cause a disparu."
+        ],
+        img: ""
+      },
+      {
+        title: "Un règlement de copropriété",
+        paragraphs: [
+          "Le reste est un texte, dans les consignes que chaque session lit avant de travailler. La charge ne dépasse pas le nombre de processeurs. Un cinquième de la mémoire reste libre. Aucun disque au-dessus de 80 %, registre compris. Au-delà, on ne lance rien de neuf, on nettoie ce qu’on a créé, et on prévient. On ne tue jamais le programme d’une autre session.",
+          "Une session joue le rôle de concierge. Pendant que je faisais préparer cet article, elle a écrit à celle-ci pour lui demander de réserver son tour avant d’ouvrir un navigateur ou de lancer une construction complète.",
+          "J’ai surtout fait noter une phrase : un disque plein, un programme tué, un ralentissement soudain se traitent d’abord comme un manque de ressources, et on regarde la machine avant de regarder le code."
+        ],
+        img: ""
+      },
+      {
+        title: "Ce que j’avais mal compté",
+        paragraphs: [
+          "Je surveillais la mémoire et les gigaoctets, parce que ce sont les chiffres qu’on affiche. Le nombre de fichiers ne figurait sur aucun de mes écrans. Une commande le donne pourtant, <em>df -i</em>, et je ne l’avais jamais tapée sur cette machine avant d’en avoir besoin.",
+          "Je ne sais pas quel est le prochain compteur que j’ignore."
+        ],
+        img: ""
+      }
+    ]
+  },
+  blogPost17: {
+    title: "Le test instable avait raison",
+    title2: "Un échec sur un serveur de tests, vingt-sept lignes pour le reproduire, six pour le corriger",
+    sections: [
+      {
+        title: "Attendu plus de 202, reçu 3,7954",
+        paragraphs: [
+          "Le 17 décembre au matin, une version de Sofabuds attend ses derniers tests. L’un d’eux ouvre un salon, avance le film à 200 secondes, lance la lecture, puis fait entrer une deuxième personne et vérifie qu’elle arrive au bon endroit. Il échoue : la position devait dépasser 202, elle vaut 3,7954.",
+          "Ce test passait la veille. Il passe aussi sur ma machine. Tout le monde connaît la suite : on relance, c’est vert, on publie, et le mot « instable » sert d’explication.",
+          "J’ai pour règle d’ouvrir un ticket la première fois qu’un test fait cela. Celui-ci est daté de 5 h 29, heure universelle."
+        ],
+        img: ""
+      },
+      {
+        title: "Ce que le salon a entendu",
+        paragraphs: [
+          "Quelques jours plus tôt, les tests avaient commencé à enregistrer chaque message échangé avec le serveur. C’est ce journal qui a évité de discuter dans le vide.",
+          "À 5 h 17 min 20,294 s, l’hôte reçoit son message de bienvenue : film en pause, position zéro. À 20,418, il annonce qu’il lit, à la position zéro. Entre les deux, le test a bien demandé la position 200, et aucun message ne la mentionne. Les deux lecteurs étaient donc parfaitement d’accord entre eux, vers la quatrième seconde du film. L’ordre avait disparu avant d’atteindre le réseau."
+        ],
+        img: ""
+      },
+      {
+        title: "Un quart de seconde sans mémoire",
+        paragraphs: [
+          "Le moteur de synchronisation regarde le lecteur toutes les 250 millisecondes. Quand la position a changé depuis le dernier regard sans qu’il l’ait demandé, il en déduit que quelqu’un a bougé le film, et il attend l’événement qui le confirme.",
+          "Encore faut-il un dernier regard. Le premier n’avait lieu qu’un quart de seconde après l’entrée dans le salon. Le saut du test est tombé juste avant : au premier regard, le moteur a trouvé un film à 200 secondes dans un salon à zéro, n’avait rien à quoi comparer, et a conclu à une dérive. Il a ramené le film au début.",
+          "L’événement du saut est arrivé ensuite. Le lecteur était de nouveau à zéro, alors le moteur l’a pris pour l’écho de sa propre correction. Du point de vue du programme, il ne s’était rien passé.",
+          "Quelqu’un d’assez rapide aurait vécu la même chose : ouvrir un salon, sauter aussitôt à l’endroit voulu, et voir le film repartir du début. Dans un journal d’erreurs, cela ne laisse aucune trace."
+        ],
+        img: "premier-regard"
+      },
+      {
+        title: "Six lignes",
+        paragraphs: [
+          "Le moteur note maintenant l’état du lecteur au moment d’entrer, au lieu d’attendre le premier battement. Cinq lignes dans le moteur, une dans le client qui l’appelle. Le reste de la modification, vingt-sept lignes, ce sont deux tests qui échouent sans elle.",
+          "Eux n’ont pas besoin de chance. Le temps y est simulé, et le saut est placé exactement sur le premier regard, son événement juste après."
+        ],
+        img: ""
+      },
+      {
+        title: "Douze essais qui n’ont rien montré",
+        paragraphs: [
+          "Avant de corriger, il a fallu essayer de reproduire. Le test d’origine a été relancé douze fois sur l’ancien code, pendant qu’un outil saturait six cœurs du processeur. Douze réussites.",
+          "Si la méthode avait été « relancer jusqu’à être sûr », nous aurions été sûrs, et à tort. La fenêtre était trop étroite pour qu’on tombe dedans par insistance. C’est la lecture des horodatages qui l’a trouvée, et la preuve est venue du test à temps simulé.",
+          "La correction a été ouverte à 19 h 02 et fusionnée à 19 h 14. Elle est dans la version 0.2.2."
+        ],
+        img: ""
+      },
+      {
+        title: "Et les autres",
+        paragraphs: [
+          "Il serait commode d’en tirer que les tests instables ont toujours raison. Depuis fin novembre, dix-huit tickets de ce projet portent le mot <em>flaky</em> dans leur titre. Dans la plupart, c’était bien le test qui avait tort : il vérifiait l’écran avant que celui-ci ait fini de se mettre à jour. On remplace l’attente fixe par une attente de la bonne condition, et c’est réglé.",
+          "Dix-sept sont fermés. Le dix-huitième date du même 17 décembre : la lecture demandée par l’hôte est annulée, et les deux films restent en pause pendant dix secondes. Quinze passages sur ma machine, quinze réussites. Il ressemble beaucoup à celui que je viens de raconter, et je ne sais pas encore si c’est le même genre de défaut ou un test mal écrit. Il reste ouvert."
+        ],
+        img: ""
+      }
+    ]
+  },
+  blogPost16: {
+    title: "Personne n’a mis votre film en pause",
+    title2: "Ce que Sofabuds a appris en cessant de corriger la lecture à la place des gens",
+    sections: [
+      {
+        title: "Ça saccade quand ça synchronise",
+        paragraphs: [
+          "Le 29 novembre, j’ai essayé pour de vrai la version 0.1.1 de mon extension avec une deuxième personne, chacun chez soi, chacun sur son abonnement. Elle s’appelait encore MovieShare ; elle est devenue Sofabuds le 10 décembre. Le principe tient en une phrase : jusqu’à six personnes regardent la même vidéo au même moment, avec les webcams et la discussion à côté du film.",
+          "Le film saccadait. Pas tout le temps, et c’est ce qui m’a mis sur la piste. Le ticket garde ma phrase du soir : <em>“it stutters when it is syncing”</em>. L’extension abîmait la lecture au moment précis où elle faisait son travail.",
+          "Deux corrections étaient déjà passées dessus sans le guérir. Le ticket a été ouvert à 17 h 02, heure universelle."
+        ],
+        img: ""
+      },
+      {
+        title: "Douze centièmes de seconde",
+        paragraphs: [
+          "Deux lecteurs vidéo ne tournent jamais exactement à la même vitesse. L’un prend un peu d’avance, l’autre charge une seconde de trop. Mon moteur comparait les positions et, dès 0,12 seconde d’écart, accélérait ou ralentissait légèrement le lecteur en retard ou en avance, jusqu’à 10 %. Sur le papier, c’est la correction douce, celle qu’on ne remarque pas.",
+          "En pratique, un changement de vitesse s’entend et se voit : le son est rééchantillonné, des images sautent, et certains lecteurs rechargent leur tampon. Avec un seuil aussi bas, cela arrivait plusieurs fois par minute.",
+          "Il y avait pire. Quand un participant chargeait pendant plus d’une seconde, la personne qui avait ouvert le salon mettait tout le monde en pause sans l’avoir demandé, puis relançait. Cinq personnes attendaient la connexion de la sixième, et personne n’avait touché à rien."
+        ],
+        img: ""
+      },
+      {
+        title: "La règle",
+        paragraphs: [
+          "Ma réponse dans le ticket manque de diplomatie : <em>“the sync logic is simply not good ! it should not pause or anything if it's not the person itself who pushes the pause button !”</em> Elle a servi de cahier des charges.",
+          "Une vidéo ne se met en pause que si un participant appuie sur pause. Si quelqu’un prend du retard, on ne touche qu’à son lecteur. Quelques centaines de millisecondes d’écart entre deux salons sont acceptées, parce que personne ne les perçoit, alors que tout le monde perçoit la correction.",
+          "Claude Code a dressé la liste de tous les chemins du code capables d’agir sur un lecteur sans geste humain. L’attente collective a été supprimée. Le délai de cinq secondes au bout duquel une action restée sans réponse était oubliée aussi : il annulait la pause ou la lecture que vous veniez de demander. L’ajustement de vitesse est éteint. Il reste un saut unique, au-delà d’une seconde d’écart, et un réglage plus fin dans les trois secondes qui suivent une action, quand l’image bouge de toute façon."
+        ],
+        img: ""
+      },
+      {
+        title: "Dix minutes, trois lecteurs, aucun film",
+        paragraphs: [
+          "On ne règle pas ce genre de chose en regardant des films. Une simulation fait tourner trois clients sur un réseau qui ajoute de 20 à 250 millisecondes, avec une horloge qui avance de trois millisecondes par seconde chez l’un d’eux, et compte les interventions sur dix minutes.",
+          "Avant, le lecteur à l’horloge pressée subissait entre 36 et 40 changements de vitesse. Après, zéro, et un seul saut. Dans la variante où une participante charge 2,5 secondes toutes les 20 secondes, elle est rattrapée trente fois, une fois par arrêt, et les deux autres ne sentent rien. Ces chiffres sont devenus des tests : si une version future se remet à jouer avec la vitesse, elle ne passe pas.",
+          "La correction a été fusionnée à 18 h 30, une heure et demie après l’ouverture du ticket."
+        ],
+        img: "corrections"
+      },
+      {
+        title: "Quand le lecteur n’obéit pas",
+        paragraphs: [
+          "Ne plus corriger laisse un autre problème entier. Un site peut remplacer son lecteur en cours de route, refuser une lecture, ou ignorer un saut. L’un regarde, l’autre a une image fixe, et l’extension croit que tout va bien.",
+          "Depuis le 11 décembre, chaque navigateur surveille son propre lecteur et monte une échelle quand il ne suit pas le salon : redonner l’ordre, se replacer au bon endroit, rechercher la vidéo dans la page, redemander l’état du salon. Si rien n’a marché, il arrête et le dit, avec un bouton pour réessayer à la main. Un geste de la personne remet l’échelle à zéro, et la surveillance se tait pendant un vrai chargement.",
+          "J’ai tenu à ce dernier barreau. Un programme qui réessaie en silence finit par ressembler à celui que je venais de démonter."
+        ],
+        img: ""
+      },
+      {
+        title: "Qui voit passer quoi",
+        paragraphs: [
+          "Les webcams et les micros vont directement d’un navigateur à l’autre. Pour se trouver, deux navigateurs doivent d’abord demander à un serveur sous quelle adresse on les voit, et les exemples du web renvoient tous vers ceux de Google ou de Cloudflare. Chaque participant leur aurait donc signalé son adresse et l’heure de la séance. J’ai mis en ligne mon propre serveur, qui ne sait répondre qu’à cette question.",
+          "Il ne relaie pas la vidéo, et cela a un prix. Quand deux réseaux refusent la connexion directe, environ une paire sur dix d’après l’ordre de grandeur que je retiens, ces deux personnes ne se voient pas. La lecture commune et la discussion continuent.",
+          "Le flou d’arrière-plan se calcule sur la machine. Il n’y a ni compte, ni pistage, ni publicité."
+        ],
+        img: ""
+      },
+      {
+        title: "En ligne, avec ses trous",
+        paragraphs: [
+          "Sofabuds est sur le Chrome Web Store, gratuitement, pour Chrome et les autres navigateurs Chromium sur ordinateur. Entre le premier commit du 21 novembre et aujourd’hui, il y a eu 521 commits et 555 demandes de fusion ; j’ai décidé, essayé et râlé, les agents ont écrit l’essentiel du code.",
+          "Je n’ai pas passé en revue tous les services de vidéo avec de vrais comptes, et la fiche du magasin le dit. Un site change son lecteur quand il veut. Si le vôtre se comporte mal, <a href='https://github.com/sashimee-dev/sofabuds-feedback' target='_blank' rel='noopener'>le dépôt des retours</a> est public, et le ticket qui a tout changé tenait en une phrase."
+        ],
+        img: "sofabuds"
+      }
+    ]
   },
   blogPost15: {
     title: "« DO NOT SHIP », et ce que j’en ai fait",

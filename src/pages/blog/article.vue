@@ -44,6 +44,14 @@
         </section>
       </div>
 
+      <nav v-if="next" class="article__next" :aria-label="$t('blog.next')">
+        <p class="overline">{{ $t('blog.next') }}</p>
+        <router-link :to="$lp(`/blog/${next.slug}`)">
+          <span>{{ $t(`${next.key}.title`) }}</span>
+          <q-icon :name="icons.arrowForward" size="24px" />
+        </router-link>
+      </nav>
+
       <aside class="article__newsletter">
         <h2 class="title-md">{{ $t('blog.incentive') }}</h2>
 
@@ -141,6 +149,10 @@ export default {
     sections() {
       const sections = this.$tm(`${this.post.key}.sections`)
       return Array.isArray(sections) ? sections : []
+    },
+    /** L'article d'avant ; le plus ancien n'en a pas. */
+    next() {
+      return posts[posts.indexOf(this.post) + 1]
     },
     minutes() {
       return readingTime(this.sections)
@@ -326,6 +338,36 @@ export default {
   max-height: 30rem
   width: auto
   margin-inline: auto
+
+.article__next
+  margin-top: 4.5rem
+  padding-top: 1.5rem
+  border-top: var(--hairline) solid var(--border-strong)
+
+  a
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: 1.5rem
+    font-family: var(--font-display)
+    font-size: var(--step-2)
+    font-weight: 600
+    line-height: 1.15
+    letter-spacing: -0.03em
+    text-decoration: none
+
+    .q-icon
+      flex: none
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1)
+
+    &:hover
+      text-decoration: underline
+      text-decoration-color: var(--acc)
+      text-decoration-thickness: 3px
+      text-underline-offset: 0.14em
+
+      .q-icon
+        transform: translateX(4px)
 
 .article__newsletter
   margin-top: 4.5rem
