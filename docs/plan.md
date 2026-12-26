@@ -48,6 +48,7 @@ réserve perdue : elle réapparaît en panne trois mois plus tard.
 | **R47** | **`blogPost13` décrit au 2026-11-08 le dépôt du site d'une photographe**, dont le dernier commit date du 9 octobre : le globe garé sur sa branche, aucun des candidats au portage de P2 repris, rien d'écrit sur la raison du revert. Les heures des messages, le rapport de 18 h 34 et les trente tours de boucle viennent d'une transcription privée ; les scores Lighthouse, d'un dossier local hors git, mesurés en local et non sur le site servi. L'erreur console qui coûte le 96 n'a pas été cherchée. | Reprendre la dernière section (trois langues) si le globe revient, si les films ou le `CLAUDE.md` du dépôt changent ; remesurer le site servi avant de citer un score de production. |
 | **R48** | **`blogPost14` décrit Aquarium au 2026-11-08, avant toute mise en production** : `main` n'a qu'un commit, `dev` en a 777, la boucle attend depuis le 3 novembre le feu vert de l'auteur, et l'adresse de production répondait 502 ce jour-là. Le compte des agents (vingt et un), les citations de l'auteur, la sortie d'`uptime`, les soixante volumes Postgres et les cent sept worktrees viennent de transcriptions privées ou d'un fichier de reprise hors dépôt, et le texte le dit. L'article ne renvoie pas au dépôt, public, parce que son `CLAUDE.md` expose l'hôte d'administration et l'emplacement des jetons (aquarium#1640) ; le nom du projet et les numéros de PR suffisent pourtant à le retrouver. La couverture est en anglais sur les trois langues. | Reprendre la première et la dernière section (trois langues) le jour où `dev` est fusionné dans `main` ; remettre les liens vers le dépôt et la n° 670 une fois aquarium#1640 refermée. |
 | **R49** | **`blogPost15` décrit LetzBuy et CoinPosh au 2026-11-08, avant tout lancement** : ni l'un ni l'autre n'est ouvert au public, `main` de LetzBuy n'a qu'un commit, et CoinPosh avançait encore le jour de la publication. Les verdicts du relecteur (57 refus, 23 SHIP) sont un comptage approximatif tiré de transcriptions privées, et le texte le dit ; les citations de l'auteur en viennent aussi. L'article ne renvoie à aucun des deux dépôts : LetzBuy est privé, et le `STATUS.md` public de CoinPosh contient des informations à retirer (CoinPosh#66). La couverture est en anglais sur les trois langues. | Reprendre la seconde partie (trois langues) quand CoinPosh est lancé ; remettre un lien vers son dépôt une fois CoinPosh#66 refermée. |
+| **R50** | **`blogPost16` à `18` figent des chiffres au 2026-12-26** : 521 commits et 555 PR pour Sofabuds, ticket nº 897 encore ouvert, 484 196 fichiers dans le cache de Node. La synchronisation n'a pas été essayée sur tous les services vidéo avec de vrais comptes, et l'article le dit. | Relire les trois articles à la prochaine version de Sofabuds, ou quand le nº 897 se ferme. |
 
 ---
 
@@ -1628,3 +1629,26 @@ article intact, et le format des dates (`modified` jamais antérieure à `date`)
 
 *Réserves : aucune ouverte. **R19** reste ouverte (aucun des quinze articles allemands
 n'a été relu par quelqu'un qui le parle).*
+
+### Lot 48 — Sofabuds à la une, trois articles et un accueil resserré · fait le 2026-12-26
+
+**L'extension.** Une fenêtre annonce Sofabuds en bas de page, quatre secondes après
+l'arrivée. Elle ne s'ouvre ni tant que le bandeau de consentement attend une réponse, ni
+par-dessus les mentions légales, et ne revient plus une fois fermée ou suivie
+(`pref_addon_dismissed`, dans `localStorage`). Le clic vers le magasin est compté par
+`trackEvent`, donc seulement sous consentement. `src/data/addon.js` porte l'adresse du
+magasin et le slug de l'article ; `projects.js`, la fenêtre et l'accueil le lisent.
+
+**Les articles.** `blogPost16` (la synchronisation de Sofabuds), `blogPost17` (un test
+instable qui avait raison, Sofabuds nº 918 et 897) et `blogPost18` (le jour où `/tmp` n'avait
+plus d'inodes). Les chiffres viennent des tickets, des PR et de l'état de la machine au
+2026-12-26. Un autre projet y est évoqué sans être nommé, parce qu'il est privé.
+
+**Le site.** L'accueil gagne un encart « Dernièrement », une bande Sofabuds et les trois
+derniers articles ; les vides entre sections sont réduits. Sur `/blog`, seul le dernier
+article garde le grand format. Un article finit par un lien vers le précédent. Les liens
+de `/blog` passent désormais par `$lp`, qu'ils oubliaient, et la description du portfolio
+ne parle plus de Laravel ni de VMware.
+
+*Réserves : **R19** étendue (dix-neuf sections allemandes, relues par personne) ; **R21**
+étendue (sept images composées sans GPU) ; **R50** ouverte.*
